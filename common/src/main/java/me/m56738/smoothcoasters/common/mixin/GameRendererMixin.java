@@ -44,6 +44,13 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
     @Unique
     private float scLastYaw;
     @Unique
+    private float scLastPitch;
+    // Local angle that was last applied, to tell mouse movement apart from other changes
+    @Unique
+    private float scLastLocalYaw;
+    @Unique
+    private float scLastLocalPitch;
+    @Unique
     private float scYaw;
     @Unique
     private float scPitch;
@@ -139,7 +146,23 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
                 yaw -= 360;
             }
         }
+        float yawJump = yaw - scLastYaw;
+        if (Math.abs(yawJump) > 90) {
+            player.yBodyRot += yawJump;
+            player.yBodyRotO += yawJump;
+        }
+        // Hand sway: vanilla uses the difference between the yaw/pitch and the lagging xBob/yBob.
+        // Only mouse movement should sway the hand, so shift xBob/yBob by any other change.
+        float yBobShift = (yaw - scLastYaw) - Mth.wrapDegrees(scYaw - scLastLocalYaw);
+        float xBobShift = (pitch - scLastPitch) - (scPitch - scLastLocalPitch);
+        player.yBob += yBobShift;
+        player.yBobO += yBobShift;
+        player.xBob += xBobShift;
+        player.xBobO += xBobShift;
         scLastYaw = yaw;
+        scLastPitch = pitch;
+        scLastLocalYaw = scYaw;
+        scLastLocalPitch = scPitch;
 
         // Apply the result to the player
         scSuppressChanges = true;
@@ -166,6 +189,9 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
         scDifference.transformUnitPositiveY(scUp);
         scYaw = MathUtil.getYaw(scForward, scUp);
         scPitch = MathUtil.getPitch(scForward);
+        // Not caused by mouse movement, so it shouldn't sway the hand
+        scLastLocalYaw = scYaw;
+        scLastLocalPitch = scPitch;
     }
 
     @Override
@@ -212,6 +238,14 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
 
     @Unique
     private void smoothcoasters$setActive(boolean active) {
+        if (active && !scActive) {
+            LocalPlayer player = minecraft.player;
+            if (player != null) {
+                // Continue from the current rotation
+                scLastYaw = player.getYRot();
+                scLastPitch = player.getXRot();
+            }
+        }
         scActive = active;
         if (!active) {
             ((CameraMixinInterface) mainCamera).smoothcoasters$resetCameraRotation();
@@ -229,8 +263,9 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
         smoothcoasters$setActive(scToggle && scPose.isActive());
     }
 
-    @Inject(method = "render", at = @At(value = "HEAD"))
-    private void render(CallbackInfo ci) {
+    // Before the camera and the player are extracted for rendering
+    @Inject(method = "extract", at = @At(value = "HEAD"))
+    private void extract(CallbackInfo ci) {
         if (!scActive) {
             return;
         }

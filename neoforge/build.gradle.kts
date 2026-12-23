@@ -30,6 +30,7 @@ neoForge {
         register("client") {
             client()
             ideName = "NeoForge"
+            devLogin = true
         }
     }
 }

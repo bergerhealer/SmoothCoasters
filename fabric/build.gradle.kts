@@ -31,7 +31,9 @@ dependencies {
     implementationIncluded(fabricApiLibs.key.mapping.api.v1)
     implementationIncluded(fabricApiLibs.lifecycle.events.v1)
     implementationIncluded(fabricApiLibs.networking.api.v1)
+    implementationIncluded(fabricApiLibs.registry.sync.v0)
     implementationIncluded(fabricApiLibs.resource.loader.v1)
+    implementationIncluded(fabricApiLibs.screen.api.v1)
     implementationIncluded(fabricApiLibs.transitive.access.wideners.v1)
     implementationIncluded(fabricApiLibs.base)
 }
@@ -71,6 +73,7 @@ fabricModJson {
     depends("fabric-key-mapping-api-v1", "*")
     depends("fabric-lifecycle-events-v1", "*")
     depends("fabric-networking-api-v1", "*")
+    depends("fabric-registry-sync-v0", "*")
     depends("fabric-resource-loader-v1", "*")
     depends("fabric-transitive-access-wideners-v1", "*")
 }
@@ -81,6 +84,10 @@ tasks {
         archiveClassifier = ""
         configurations.add(implementationShaded)
     }
+}
+
+loom {
+    nestJars(tasks.shadowJar, configurations.include.get())
 }
 
 modrinth {

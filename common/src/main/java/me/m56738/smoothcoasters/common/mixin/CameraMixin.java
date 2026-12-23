@@ -55,6 +55,7 @@ public class CameraMixin implements CameraMixinInterface {
     @Final
     private Vector3f left;
 
+    // not called on NeoForge - that uses ViewportEvent.ComputeCameraAngles instead!
     @Inject(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setRotation(FF)V", shift = At.Shift.AFTER))
     private void alignWithEntity(float partialTicks, CallbackInfo ci) {
         if (!scActive) {
@@ -77,6 +78,15 @@ public class CameraMixin implements CameraMixinInterface {
     public void smoothcoasters$setCameraRotation(Quaternionfc rotation) {
         scCameraRotation.set(rotation);
         scActive = true;
+    }
+
+    @Override
+    public boolean smoothcoasters$getCameraRotation(Quaternionf dest) {
+        if (!scActive) {
+            return false;
+        }
+        dest.set(scCameraRotation);
+        return true;
     }
 
     @Override

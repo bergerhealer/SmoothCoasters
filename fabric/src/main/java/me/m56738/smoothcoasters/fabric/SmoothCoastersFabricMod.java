@@ -9,7 +9,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.metadata.ModMetadata;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 
 public class SmoothCoastersFabricMod implements ClientModInitializer {
@@ -29,6 +30,6 @@ public class SmoothCoastersFabricMod implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(_ -> sc.tick());
 
-        DebugScreenEntries.register(Identifier.fromNamespaceAndPath("smoothcoasters", "smoothcoasters_version"), new SmoothCoastersDebugHudEntry());
+        Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, Identifier.fromNamespaceAndPath("smoothcoasters", "smoothcoasters_version"), new SmoothCoastersDebugHudEntry());
     }
 }
