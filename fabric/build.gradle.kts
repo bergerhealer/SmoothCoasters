@@ -52,6 +52,10 @@ loom {
     }
 }
 
+loom {
+    nestJars(tasks.shadowJar, configurations.include.get())
+}
+
 fabricModJson {
     id = "smoothcoasters"
     name = "SmoothCoasters"
