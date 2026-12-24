@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "me.m56738"
-version = "26.1-v2-SNAPSHOT"
+version = "26.1-v2"
 
 dependencies {
     minecraft(libs.minecraft)
