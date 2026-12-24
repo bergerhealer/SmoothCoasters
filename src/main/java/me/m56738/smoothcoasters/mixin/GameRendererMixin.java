@@ -230,8 +230,9 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
         smoothcoasters$setActive(scToggle && scPose.isActive());
     }
 
-    @Inject(method = "render", at = @At(value = "HEAD"))
-    private void render(DeltaTracker tickCounter, boolean tick, CallbackInfo ci) {
+    // Before the camera is updated for rendering
+    @Inject(method = "update", at = @At(value = "HEAD"))
+    private void update(CallbackInfo ci) {
         if (!scActive) {
             return;
         }
