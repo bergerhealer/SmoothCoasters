@@ -263,9 +263,9 @@ public abstract class GameRendererMixin implements GameRendererMixinInterface {
         smoothcoasters$setActive(scToggle && scPose.isActive());
     }
 
-    // Before the camera and the player are extracted for rendering
-    @Inject(method = "extract", at = @At(value = "HEAD"))
-    private void extract(CallbackInfo ci) {
+    // Before the camera is updated for rendering
+    @Inject(method = "update", at = @At(value = "HEAD"))
+    private void update(CallbackInfo ci) {
         if (!scActive) {
             return;
         }
