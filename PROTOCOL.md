@@ -34,9 +34,13 @@ SmoothCoasters communicates using plugin channels. Changes to this protocol requ
 | **1.21.6-v1**  | 1.21.6-1.21.8  | -   | -   | -   | Yes | Yes | -   |
 | **1.21.10-v1** | 1.21.9-1.21.10 | -   | -   | -   | Yes | Yes | Yes |
 | **1.21.11-v1** | 1.21.11        | -   | -   | -   | Yes | Yes | Yes |
-| **26.1-v1**    | 26.1-26.1.2    | -   | -   | -   | Yes | Yes | Yes |
-| **26.2-v1**    | 26.2           | -   | -   | -   | Yes | Yes | Yes |
-| **26.3-v1**    | 26.3           | -   | -   | -   | -   | -   | Yes |
+| 26.1-v1        | 26.1-26.1.2    | -   | -   | -   | Yes | Yes | Yes |
+| **26.1-v2**    | 26.1-26.1.2    | -   | -   | -   | Yes | Yes | Yes |
+| 26.2-v1        | 26.2           | -   | -   | -   | Yes | Yes | Yes |
+| **26.2-v2**    | 26.2           | -   | -   | -   | Yes | Yes | Yes |
+| 26.3-v1        | 26.3           | -   | -   | -   | -   | -   | Yes |
+| **26.3-v2**    | 26.3           | -   | -   | -   | -   | -   | Yes |
+| **26.4.1-v1**  | 26.4.1         | -   | -   | -   | -   | -   | Yes |
 
 ## SmoothCoastersAPI versions
 
